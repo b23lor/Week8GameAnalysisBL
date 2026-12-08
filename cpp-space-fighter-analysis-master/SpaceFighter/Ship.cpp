@@ -27,6 +27,14 @@ void Ship::Hit(const float damage)
 	if (m_isInvulnurable) return;
 
 	m_hitPoints -= damage;
+
+	std::cout << ToString()
+		<< " HP: "
+		<< m_hitPoints
+		<< "/"
+		<< m_maxHitPoints
+		<< std::endl;
+
 	if (m_hitPoints > 0) return;
 
 	std::cout << ToString() << " was destroyed!" << std::endl; //prints message to console when ship is destroyed.

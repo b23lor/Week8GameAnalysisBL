@@ -140,6 +140,8 @@ private:
 	AudioSample* m_pAudio = nullptr;
 
 	Texture* m_pBackground = nullptr;
+	
+	Font* m_pHudFont = nullptr;
 
 	std::vector<GameObject*>* m_pSectors;
 

@@ -24,7 +24,10 @@ void PlayerCollidesWithEnemy(GameObject *pObject1, GameObject *pObject2)
 	bool m = pObject1->HasMask(CollisionType::Player);
 	PlayerShip *pPlayerShip = (PlayerShip *)((m) ? pObject1 : pObject2);
 	EnemyShip *pEnemyShip = (EnemyShip *)((!m) ? pObject1 : pObject2);
-	pPlayerShip->Hit(std::numeric_limits<float>::max());
+
+	pPlayerShip->Hit(1);
+
+	// Destroy the base enemy ship immediately.
 	pEnemyShip->Hit(std::numeric_limits<float>::max());
 }
 
@@ -88,6 +91,9 @@ Level::~Level()
 void Level::LoadContent(ResourceManager& resourceManager)
 {
 	m_pPlayerShip->LoadContent(resourceManager);
+
+	Font::SetLoadSize(40, true);
+	m_pHudFont = resourceManager.Load<Font>("Fonts\\Arialbd.ttf");
 
 	// Setup explosions if they haven't been already
 	Explosion* pExplosion;
@@ -247,6 +253,19 @@ void Level::Draw(SpriteBatch& spriteBatch)
 		GameObject *pGameObject = (*m_gameObjectIt);
 		pGameObject->Draw(spriteBatch);
 	}
+
+	std::string hpText =
+		"Health: " +
+		std::to_string((int)m_pPlayerShip->GetHitPoints()) +
+		"/" +
+		std::to_string((int)m_pPlayerShip->GetMaxHitPoints());
+
+	spriteBatch.DrawString(
+		m_pHudFont,
+		&hpText,
+		Vector2(10, 40),
+		Color::LIMEGREEN
+	);
 
 	spriteBatch.End();
 
