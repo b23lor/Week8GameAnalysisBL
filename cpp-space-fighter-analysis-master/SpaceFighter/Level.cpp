@@ -95,6 +95,9 @@ void Level::LoadContent(ResourceManager& resourceManager)
 	Font::SetLoadSize(40, true);
 	m_pHudFont = resourceManager.Load<Font>("Fonts\\Arialbd.ttf");
 
+	// Loads the heart sprite on the HUD to represent the player's health.
+	m_pHeartTexture = resourceManager.Load<Texture>("Textures\\spriteheart.png");
+
 	// Setup explosions if they haven't been already
 	Explosion* pExplosion;
 	if (s_explosions.size() == 0) {
@@ -247,6 +250,7 @@ void Level::Draw(SpriteBatch& spriteBatch)
 
 	if (m_pBackground) spriteBatch.Draw(m_pBackground, Vector2::ZERO, Color::WHITE * alpha);
 
+
 	m_gameObjectIt = m_gameObjects.begin();
 	for (; m_gameObjectIt != m_gameObjects.end(); m_gameObjectIt++)
 	{
@@ -254,18 +258,25 @@ void Level::Draw(SpriteBatch& spriteBatch)
 		pGameObject->Draw(spriteBatch);
 	}
 
-	std::string hpText =
-		"Health: " +
-		std::to_string((int)m_pPlayerShip->GetHitPoints()) +
-		"/" +
-		std::to_string((int)m_pPlayerShip->GetMaxHitPoints());
+	//std::string hpText =
+	//	"Health: " +
+	//	std::to_string((int)m_pPlayerShip->GetHitPoints()) +
+	//	"/" +
+	//	std::to_string((int)m_pPlayerShip->GetMaxHitPoints());
 
-	spriteBatch.DrawString(
-		m_pHudFont,
-		&hpText,
-		Vector2(10, 40),
-		Color::LIMEGREEN
-	);
+	//spriteBatch.DrawString(
+	//	m_pHudFont,
+	//	&hpText,
+	//	Vector2(10, 40),
+	//	Color::LIMEGREEN
+	//);
+
+	int health = (int)m_pPlayerShip->GetHitPoints();
+
+	for (int i = 0; i < health; i++)
+	{
+		spriteBatch.Draw(m_pHeartTexture, Vector2(20 + (i * 50), 40));
+	}
 
 	spriteBatch.End();
 

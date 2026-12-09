@@ -140,6 +140,9 @@ private:
 	AudioSample* m_pAudio = nullptr;
 
 	Texture* m_pBackground = nullptr;
+
+	// Adds a heart sprite to the HUD to represent the player's health.
+	Texture* m_pHeartTexture = nullptr;
 	
 	Font* m_pHudFont = nullptr;
 
